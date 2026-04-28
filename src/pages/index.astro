@@ -1,0 +1,168 @@
+---
+import AhorroForm from "../components/AhorroForm";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Plantillas de Ahorro</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f0f4ff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .wrapper {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+      }
+
+      p.desc {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+      }
+
+      :global(.form-container) {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      :global(.field) {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      :global(.field label) {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #444;
+      }
+
+      :global(.field input) {
+        padding: 10px 14px;
+        border: 1.5px solid #dde1f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      :global(.field input:focus) {
+        border-color: #4f6ef7;
+      }
+
+      :global(.preview) {
+        background: #f0f4ff;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 0.95rem;
+        color: #333;
+      }
+
+      :global(button) {
+        padding: 12px;
+        background: #1a1a2e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      :global(button:hover:not(:disabled)) {
+        background: #2d2d5e;
+      }
+
+      :global(button:disabled) {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      :global(.toggle-group) {
+        display: flex;
+        gap: 8px;
+      }
+
+      :global(.toggle-group button) {
+        flex: 1;
+        padding: 9px;
+        background: #f0f4ff;
+        color: #444;
+        font-weight: 500;
+        border: 1.5px solid #dde1f0;
+        border-radius: 8px;
+      }
+
+      :global(.toggle-group button.active) {
+        background: #1a1a2e;
+        color: white;
+        border-color: #1a1a2e;
+      }
+
+      :global(.toggle-group button:hover:not(.active)) {
+        background: #e4eaff;
+      }
+
+      :global(.checkbox-label) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #444;
+        cursor: pointer;
+      }
+
+      :global(.checkbox-label input) {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      :global(.field select) {
+        padding: 10px 14px;
+        border: 1.5px solid #dde1f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        background: white;
+      }
+
+      :global(.field.row) {
+        flex-direction: row;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>📊 Plantilla de Ahorro</h1>
+      <p class="desc">Configura tu plan y descarga el PDF con la tabla de aportes.</p>
+      <AhorroForm client:load />
+    </div>
+  </body>
+</html>
